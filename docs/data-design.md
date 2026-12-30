@@ -43,7 +43,7 @@ erDiagram
 | cover_url | varchar(1000) | | 検索で取得した表紙画像のURL |
 | status | varchar(20) | ○ | `tsundoku` / `reading` / `finished`。初期値 `tsundoku` |
 | disposed | boolean | ○ | 手放したか。初期値 false |
-| purchase_price | int | | 購入金額・円(0以上)。もらった本は0、不明は空 |
+| purchase_price | int | | 購入金額・円(0以上)。任意。取得できた定価(税込)が初期値。もらった本は0に直せる、不明は空 |
 | purchased_on | date | | 購入日 |
 | current_page | int | | 今のページ(0以上、ページ数以下) |
 | rating | int | | 1〜5 |
