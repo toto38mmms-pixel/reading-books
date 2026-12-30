@@ -4,11 +4,13 @@
 
 ## 1. ER図
 
-本1冊に、メモを何件でも持てる(1対多)。
+本1冊に、メモを何件でも持てる(1対多)。本とタグは多対多で、book_tags でつなぐ。
 
 ```mermaid
 erDiagram
   books ||--o{ reading_memos : "持つ"
+  books ||--o{ book_tags : "持つ"
+  tags ||--o{ book_tags : "持つ"
   books {
     bigint id PK
     string title
@@ -23,6 +25,14 @@ erDiagram
     bigint book_id FK
     int page
     text body
+  }
+  tags {
+    bigint id PK
+    string name UK
+  }
+  book_tags {
+    bigint book_id FK
+    bigint tag_id FK
   }
 ```
 
@@ -61,6 +71,20 @@ erDiagram
 | body | text | ○ | 本文(1000文字以内) |
 | created_at / updated_at | datetime | ○ | |
 
+### tags
+| カラム | 型 | 必須 | 説明 |
+|---|---|---|---|
+| id | bigint | ○ | 主キー |
+| name | varchar(30) | ○ | タグ名。一意 |
+| created_at / updated_at | datetime | ○ | |
+
+### book_tags
+| カラム | 型 | 必須 | 説明 |
+|---|---|---|---|
+| id | bigint | ○ | 主キー |
+| book_id | bigint | ○ | books への外部キー(本の削除と一緒に削除) |
+| tag_id | bigint | ○ | tags への外部キー。`book_id` との組は一意 |
+
 ### 設計で決めたこと
 - 感想は books に1つ、ページごとのメモは reading_memos に何件でも持つ
 - 書籍代は保存せず、表示のたびに `purchase_price` から計算する(二重管理を避ける)
@@ -78,7 +102,7 @@ Rails が JSON を返す。パスは `/api` で始める。
 
 | メソッド | パス | 内容 |
 |---|---|---|
-| GET | `/api/books?status=&month=2026-12&q=&sort=` | 本の一覧(`month` は登録月) |
+| GET | `/api/books?status=&month=2026-12&tag=&q=&sort=` | 本の一覧(`month` は登録月) |
 | POST | `/api/books` | 本の登録 |
 | GET | `/api/books/:id` | 本の詳細(メモを含む) |
 | PATCH | `/api/books/:id` | 本の更新(状態・金額・評価・感想など) |
@@ -87,6 +111,9 @@ Rails が JSON を返す。パスは `/api` で始める。
 | POST | `/api/books/:book_id/memos` | メモの追加 |
 | PATCH | `/api/memos/:id` | メモの更新 |
 | DELETE | `/api/memos/:id` | メモの削除 |
+| GET | `/api/tags` | 使っているタグの一覧 |
+| POST | `/api/books/:book_id/tags` | 本にタグを付ける(なければ作る) |
+| DELETE | `/api/books/:book_id/tags/:id` | 本からタグを外す |
 | GET | `/api/book_search?q=` | Google Books API で本を検索 |
 | GET | `/api/stats` | 書籍代(合計・月ごと)と積読の集計 |
 
