@@ -40,7 +40,7 @@ erDiagram
 | published_on | varchar(20) | | 出版日。取得元により「年」「年月」だけの場合があるため文字列 |
 | isbn13 | char(13) | | ISBN。一意(空は複数可) |
 | page_count | int | | ページ数(1以上) |
-| cover_url | varchar(1000) | | 表紙画像のURL |
+| cover_url | varchar(1000) | | 検索で取得した表紙画像のURL |
 | status | varchar(20) | ○ | `tsundoku` / `reading` / `finished`。初期値 `tsundoku` |
 | disposed | boolean | ○ | 手放したか。初期値 false |
 | purchase_price | int | | 購入金額・円(0以上)。もらった本は0、不明は空 |
@@ -66,7 +66,9 @@ erDiagram
 - 書籍代は保存せず、表示のたびに `purchase_price` から計算する(二重管理を避ける)
 - 登録月と購入月は、日本時間で区切る(Rails のタイムゾーンを `Asia/Tokyo` にする)
 - 積んでいる期間は、購入日から数える(購入日がなければ登録日)
-- 手放した本(`disposed`)は、積読の冊数・金額・ページ数・長く積んでいる本から除く。書籍代の合計と月ごとの金額には含める
+- 撮影した表紙は Rails の Active Storage でサーバーのディスクに保存する(専用のテーブルは Rails が作る)。撮影した表紙があれば `cover_url` より優先して表示する。本を削除すると写真も削除する
+- バーコードはブラウザで読み取り、写真はサーバーに送らない。読み取った ISBN で本を検索する
+- 手放した本(`disposed`)は、積読の冊数・金額・長く積んでいる本から除く。書籍代の合計と月ごとの金額には含める
 - 再読の履歴は持たない
 - 著者は別テーブルにしない
 
@@ -81,6 +83,7 @@ Rails が JSON を返す。パスは `/api` で始める。
 | GET | `/api/books/:id` | 本の詳細(メモを含む) |
 | PATCH | `/api/books/:id` | 本の更新(状態・金額・評価・感想など) |
 | DELETE | `/api/books/:id` | 本の削除 |
+| PUT | `/api/books/:id/cover` | 表紙の写真の保存 |
 | POST | `/api/books/:book_id/memos` | メモの追加 |
 | PATCH | `/api/memos/:id` | メモの更新 |
 | DELETE | `/api/memos/:id` | メモの削除 |
