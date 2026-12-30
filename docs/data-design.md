@@ -43,7 +43,7 @@ erDiagram
 | cover_url | varchar(1000) | | 検索で取得した表紙画像のURL |
 | status | varchar(20) | ○ | `tsundoku` / `reading` / `finished`。初期値 `tsundoku` |
 | disposed | boolean | ○ | 手放したか。初期値 false |
-| purchase_price | int | | 購入金額・円(0以上)。もらった本は0、不明は空 |
+| purchase_price | int | | 購入金額・円(0以上)。任意。取得できた定価(税込)が初期値。もらった本は0に直せる、不明は空 |
 | purchased_on | date | | 購入日 |
 | current_page | int | | 今のページ(0以上、ページ数以下) |
 | rating | int | | 1〜5 |
@@ -67,7 +67,7 @@ erDiagram
 - 登録月と購入月は、日本時間で区切る(Rails のタイムゾーンを `Asia/Tokyo` にする)
 - 積んでいる期間は、購入日から数える(購入日がなければ登録日)
 - 撮影した表紙は Rails の Active Storage でサーバーのディスクに保存する(専用のテーブルは Rails が作る)。撮影した表紙があれば `cover_url` より優先して表示する。本を削除すると写真も削除する
-- バーコードはブラウザで読み取り、写真はサーバーに送らない。読み取った ISBN で本を検索する
+- バーコードはカメラの映像からブラウザで読み取り、映像はサーバーに送らず保存もしない。読み取った ISBN で本を検索する
 - 手放した本(`disposed`)は、積読の冊数・金額・長く積んでいる本から除く。書籍代の合計と月ごとの金額には含める
 - 再読の履歴は持たない
 - 著者は別テーブルにしない
