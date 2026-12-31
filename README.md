@@ -23,3 +23,14 @@ Ruby は `backend/.ruby-version` の版を使う(mise で入れる)。MySQL を�
 3. 確認: http://127.0.0.1:3001/api/health
 4. テスト: `bundle exec rspec`
 5. 静的チェック: `bin/rubocop`、`bin/brakeman`、`bin/bundler-audit`
+
+### 画面(Next.js)
+
+Node.js 24.15 以上を使う。API を起動してから、`frontend/` で実行する。
+
+1. 初回: `npm install`
+2. 起動: `npm run dev`(http://127.0.0.1:3000)
+3. テスト: `npm test`
+4. 静的チェック: `npm run lint`、`npm run typecheck`
+
+`/api` で始まる通信は、Next.js が Rails(`127.0.0.1:3001`)へ転送する。
