@@ -1,6 +1,6 @@
 # 技術スタックと環境構築の方針
 
-[要件定義書](requirements.md) の関連文書。2026-12-30 時点の**予定**。実際のバージョンは環境構築の時に確定して書き換える。
+[要件定義書](requirements.md) の関連文書。2026-12-31 に環境構築をして、版を確定した。デプロイとバーコードの部分は予定。
 
 ## 1. 構成
 
@@ -12,15 +12,15 @@
 Next.js と Rails はどちらも初期ポートが 3000 のため、Rails を 3001 にする。
 Next.js の rewrites で `/api` を Rails に転送するので、CORS の設定は不要。
 
-## 2. 使う技術(予定)
+## 2. 使う技術
 
 | 領域 | 採用 | 補足 |
 |---|---|---|
-| フロントエンド | Next.js(App Router)+ TypeScript | 画面を担当。データの保存はすべて Rails に任せる |
-| バックエンド | Ruby + Ruby on Rails(`--api` モード) | |
-| DB | MySQL 8.4 LTS | Docker Compose で起動 |
+| フロントエンド | Next.js 16.5(App Router)+ React 19 + TypeScript | 画面を担当。データの保存はすべて Rails に任せる |
+| バックエンド | Ruby 4.0.10 + Ruby on Rails 8.1(`--api` モード) | |
+| DB | MySQL 8.4 LTS | Docker Compose で起動。Rails からは trilogy で接続する |
 | テスト | RSpec(バックエンド)/ Vitest + React Testing Library(フロント) | |
-| 静的チェック | RuboCop、Brakeman / ESLint、TypeScript の型チェック | |
+| 静的チェック | RuboCop、Brakeman、bundler-audit / ESLint、TypeScript の型チェック | |
 
 ## 3. 前回との対応
 
@@ -31,24 +31,16 @@ Next.js の rewrites で `/api` を Rails に転送するので、CORS の設定
 | テーブル定義の管理 | Flyway | Rails のマイグレーション |
 | 画面のルーティング | (1画面) | Next.js のフォルダ構成 |
 
-## 4. 環境構築で必要なこと
+## 4. 開発環境
 
-この Mac の現状(2026-12-29 に確認):
+| ツール | 版 | 入れ方 |
+|---|---|---|
+| Ruby | 4.0.10 | mise(コンパイル済みの版)。macOS 付属の 2.6 は使わない |
+| Node.js | 26.15.0 | 導入済みのもの |
+| Docker | 29.10.1 | 導入済みのもの |
+| MySQL | 8.4 | Docker。ローカルには入れない |
 
-| ツール | 状態 |
-|---|---|
-| Ruby | 2.6.10(macOS 付属)。古いので、バージョン管理ツールで新しい版を入れる |
-| Rails | 未インストール |
-| Node.js | 26.15.0 あり |
-| Docker | 29.10.1 あり |
-| MySQL | ローカルにはなし。Docker を使うので不要 |
-
-手順の案:
-1. Ruby のバージョン管理ツール(mise か rbenv)を入れ、安定版の Ruby を入れる
-2. `compose.yaml` で MySQL を起動する(127.0.0.1 のみ、パスワードは `.env`)
-3. `backend/` に `rails new` で API を作る
-4. `frontend/` に `create-next-app` で画面を作る
-5. 画面から API を呼んで、つながることを確認する
+起動の方法は [README](../README.md) を参照。
 
 ## 5. 本の情報の取得先
 
