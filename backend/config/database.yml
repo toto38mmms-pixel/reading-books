@@ -1,0 +1,22 @@
+# MySQL(リポジトリ直下の compose.yaml で起動する)。パスワードは直下の .env から読む
+default: &default
+  adapter: trilogy
+  encoding: utf8mb4
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("DB_HOST", "127.0.0.1") %>
+  port: 3306
+  username: yomidoki
+  password: <%= ENV["MYSQL_PASSWORD"] %>
+
+development:
+  <<: *default
+  database: yomidoki_development
+
+# テストのたびに中身が消えるので、開発用とは別にする
+test:
+  <<: *default
+  database: yomidoki_test
+
+production:
+  <<: *default
+  database: yomidoki_production
