@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>よみどき 画面モック</title>
+<style>
+:root {
+  --cover: #8fa596;      /* 画面の外側とグラフ */
+  --paper: #ffffff;      /* 紙の色(白) */
+  --grid: #f3eac4;       /* 方眼の線(淡いからし色) */
+  --sheet: #ffffff;      /* カードの紙 */
+  --ink: #24382e;        /* 文字 */
+  --sub: #566660;        /* 補足の文字 */
+  --accent: #2f5d48;     /* ボタン(深緑) */
+  --line: #dedcd2;
+  --point: #dcac12;      /* 差し色(からし色) */
+  --point-ink: #765a00;  /* 差し色の文字 */
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cover); color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; line-height: 1.7; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.mockbar { display: flex; gap: 8px; justify-content: center; align-items: center; padding: 8px; font-size: 13px; color: #1d2427; flex-wrap: wrap; }
+.mockbar button { border: 1px solid #5f686c; background: transparent; border-radius: 99px; padding: 2px 14px; cursor: pointer; }
+.mockbar button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* 差し色を使う場所 */
+nav a.on, .tabs button.on { border-bottom: 3px solid var(--point) !important; }
+.stars { color: var(--point) !important; }
+.tag { border-color: var(--point) !important; color: var(--point-ink); }
+.bar i { background: var(--point) !important; }
+.chart div:last-child i { background: var(--point) !important; }
+.days { color: var(--point-ink); font-weight: 600; }
+.app { container-type: inline-size; min-height: 100vh; margin: 0 auto;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px; }
+.phone .app { width: 390px; max-width: 100%; }
+
+header { display: flex; align-items: center; gap: 20px; padding: 12px 24px 12px 40px; background: var(--sheet); border-bottom: 1px solid var(--line); position: relative; flex-wrap: wrap; }
+header::before { /* 背表紙の布目 */ content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 18px;
+  background-color: #dcdcd6;
+  background-image: linear-gradient(#b9bab4 1px, transparent 1px), linear-gradient(90deg, #b9bab4 1px, transparent 1px);
+  background-size: 4px 4px; }
+.logo { font-family: "Hiragino Mincho ProN", serif; font-size: 22px; letter-spacing: .12em; margin-right: auto; }
+nav a { color: var(--sub); text-decoration: none; margin-right: 14px; padding-bottom: 4px; }
+nav a.on { color: var(--ink); border-bottom: 2px solid var(--ink); }
+main { max-width: 960px; margin: 0 auto; padding: 24px; }
+.screen { display: none; } .screen.on { display: block; }
+h1 { font-size: 20px; margin: 0 0 12px; } h2 { font-size: 15px; margin: 0 0 10px; }
+.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+.btn { display: inline-block; border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: 6px; padding: 7px 16px; cursor: pointer; text-decoration: none; min-height: 40px; }
+.btn.fill { background: var(--accent); color: #fff; }
+.field { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 7px 10px; min-height: 40px; min-width: 0; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.sub { color: var(--sub); font-size: 13px; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; flex-wrap: wrap; }
+.tabs button { border: 0; background: none; padding: 8px 14px; cursor: pointer; color: var(--sub); border-bottom: 2px solid transparent; min-height: 40px; }
+.tabs button.on { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+
+.shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px 18px; margin-top: 18px; }
+.book { color: inherit; text-decoration: none; min-width: 0; }
+.cover { aspect-ratio: 2 / 3; border-radius: 3px; position: relative; display: flex; align-items: center; justify-content: center; padding: 10px; text-align: center; font-family: "Hiragino Mincho ProN", serif; font-size: 14px; box-shadow: 0 1px 4px rgba(40,50,55,.22); }
+.c1 { background: #c9d2d6; } .c2 { background: #ddd5c4; } .c3 { background: #bcc7b8; } .c4 { background: #d8c6c2; } .c5 { background: #56656e; color: #fff; }
+.badge { position: absolute; top: 6px; right: 6px; background: var(--ink); color: #fff; font-size: 11px; border-radius: 3px; padding: 0 6px; font-family: sans-serif; }
+.book p { margin: 8px 0 0; font-size: 13px; line-height: 1.5; }
+
+.cam { background: #3a4245; border-radius: 8px; aspect-ratio: 16 / 9; max-width: 480px; margin: 0 auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #e7ebe8; gap: 12px; font-size: 13px; }
+.bars { width: 60%; height: 34%; background: repeating-linear-gradient(90deg, #fff 0 3px, #3a4245 3px 5px, #fff 5px 6px, #3a4245 6px 10px); opacity: .85; }
+.found { display: flex; gap: 16px; }
+.found .cover { width: 90px; flex: none; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+
+.detail { display: flex; gap: 24px; }
+.detail > .cover { width: 180px; flex: none; align-self: flex-start; }
+.stars { font-size: 22px; letter-spacing: 3px; color: var(--accent); }
+.tag { border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; font-size: 13px; background: #fff; }
+dl { display: grid; grid-template-columns: 96px 1fr; gap: 8px 12px; margin: 14px 0 0; align-items: center; }
+dt { color: var(--sub); font-size: 13px; } dd { margin: 0; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; flex: 1; min-width: 80px; }
+.bar i { display: block; height: 100%; width: 40%; background: var(--accent); border-radius: 4px; }
+textarea { width: 100%; min-height: 90px; }
+.memo { display: flex; gap: 12px; border-top: 1px dashed var(--line); padding: 10px 0; }
+.memo b { flex: none; width: 48px; font-weight: 600; } .memo span { flex: 1; }
+
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+.nums .sheet { margin: 0; } .big { font-size: 28px; font-weight: 600; display: block; }
+table { width: 100%; border-collapse: collapse; } th, td { text-align: right; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+.chart { display: flex; align-items: flex-end; gap: 14px; height: 140px; }
+.chart div { flex: 1; text-align: center; font-size: 12px; color: var(--sub); }
+.chart i { display: block; background: var(--cover); border-radius: 3px 3px 0 0; }
+
+@container (max-width: 700px) {
+  header { padding: 10px 14px 10px 30px; gap: 8px; }
+  main { padding: 14px; }
+  .shelf { grid-template-columns: repeat(3, 1fr); gap: 18px 10px; }
+  .filters .field { flex: 1 1 40%; }
+  .detail { flex-direction: column; }
+  .detail > .cover { width: 150px; align-self: center; }
+  .nums { grid-template-columns: 1fr; }
+  .sheet { padding: 14px; }
+  dl { grid-template-columns: 72px minmax(0, 1fr); }
+  .bar { min-width: 30px; }
+}
+</style>
+</head>
+<body>
+<div class="mockbar">
+  画面モック(データは仮のものです)
+  <button id="pc" aria-pressed="true">PC</button>
+  <button id="sp" aria-pressed="false">スマホ</button>
+</div>
+<div class="app">
+<header>
+  <span class="logo">よみどき</span>
+  <nav><a href="#shelf">本棚</a><a href="#stats">まとめ</a></nav>
+  <a class="btn fill" href="#add">+ 本を追加</a>
+</header>
+<main>
+
+<section class="screen" id="s-shelf">
+  <div class="tabs"><button class="on">すべて 8</button><button>積読 5</button><button>読書中 1</button><button>読了 2</button></div>
+  <div class="row filters">
+    <select class="field" aria-label="登録月"><option>すべての月</option><option>2026年12月</option></select>
+    <select class="field" aria-label="タグ"><option>すべてのタグ</option><option>永久保存版</option><option>ガツンと来た</option></select>
+    <input class="field" placeholder="タイトル・著者で検索" aria-label="本棚内を検索">
+    <select class="field" aria-label="並び順"><option>登録日が新しい順</option><option>タイトル順</option><option>評価順</option></select>
+  </div>
+  <div class="shelf">
+    <a class="book" href="#detail"><div class="cover c1">海辺の観測所</div><p>海辺の観測所<br><span class="sub">青井 しずく</span></p></a>
+    <a class="book" href="#detail"><div class="cover c2">台所の哲学</div><p>台所の哲学<br><span class="sub">森下 環</span></p></a>
+    <a class="book" href="#detail"><div class="cover c3">苔を数える</div><p>苔を数える<br><span class="sub">北原 透</span></p></a>
+    <a class="book" href="#detail"><div class="cover c4">手紙の行方<span class="badge">手放した</span></div><p>手紙の行方<br><span class="sub">小川 灯</span></p></a>
+    <a class="book" href="#detail"><div class="cover c5">夜明けの地図</div><p>夜明けの地図<br><span class="sub">白石 律</span></p></a>
+    <a class="book" href="#detail"><div class="cover c3">森の時刻表</div><p>森の時刻表<br><span class="sub">橘 ひなた</span></p></a>
+    <a class="book" href="#detail"><div class="cover c1">雨の日の測量</div><p>雨の日の測量<br><span class="sub">藤野 航</span></p></a>
+    <a class="book" href="#detail"><div class="cover c2">余白の練習</div><p>余白の練習<br><span class="sub">松永 凪</span></p></a>
+  </div>
+</section>
+
+<section class="screen" id="s-add">
+  <h1>本を追加</h1>
+  <div class="tabs" id="addtabs"><button class="on" data-p="scan">バーコード</button><button data-p="search">検索</button><button data-p="manual">手入力</button></div>
+
+  <div data-panel="scan">
+    <div class="cam"><div class="bars"></div>バーコードにカメラをかざしてください</div>
+    <div class="sheet">
+      <p class="sub" style="margin-top:0">読み取れました</p>
+      <div class="found"><div class="cover c1">海辺の観測所</div>
+        <div><h2>海辺の観測所</h2><div>青井 しずく</div><div class="sub">灯台書房</div><div class="sub">定価 1,650円(税込)</div></div></div>
+      <div class="three"><button class="btn">積読</button><button class="btn">読書中</button><button class="btn">読了</button></div>
+    </div>
+  </div>
+
+  <div data-panel="search" hidden>
+    <div class="row" style="margin-bottom:14px"><input class="field" style="flex:1" placeholder="タイトル・著者・ISBN" aria-label="検索"><button class="btn fill">検索</button></div>
+    <div class="sheet">
+      <div class="found"><div class="cover c2">台所の哲学</div>
+        <div><h2>台所の哲学</h2><div>森下 環</div><div class="sub">三角出版</div></div></div>
+      <div class="three"><button class="btn">積読</button><button class="btn">読書中</button><button class="btn">読了</button></div>
+    </div>
+  </div>
+
+  <div data-panel="manual" hidden>
+    <div class="sheet">
+      <dl>
+        <dt>タイトル(必須)</dt><dd><input class="field" style="width:100%" aria-label="タイトル"></dd>
+        <dt>著者</dt><dd><input class="field" style="width:100%" aria-label="著者"></dd>
+        <dt>ページ数</dt><dd><input class="field" inputmode="numeric" aria-label="ページ数"></dd>
+        <dt>購入金額</dt><dd><input class="field" inputmode="numeric" placeholder="なくてもOK" aria-label="購入金額"></dd>
+        <dt>表紙</dt><dd><button class="btn">表紙を撮影</button></dd>
+      </dl>
+      <div class="three"><button class="btn">積読</button><button class="btn">読書中</button><button class="btn">読了</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="s-detail">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px">
+    <a class="btn" href="#shelf">← 本棚</a>
+    <span class="row"><button class="btn">編集</button><button class="btn">削除</button></span>
+  </div>
+  <div class="sheet detail">
+    <div class="cover c1">海辺の観測所</div>
+    <div style="flex:1;min-width:0">
+      <h1>海辺の観測所</h1>
+      <div>青井 しずく</div><div class="sub">灯台書房 ・ 2026年 ・ 300ページ</div>
+      <dl>
+        <dt>状態</dt><dd class="row"><select class="field" aria-label="状態"><option>読書中</option><option>積読</option><option>読了</option></select><label><input type="checkbox"> 手放した</label></dd>
+        <dt>評価</dt><dd class="stars">★★★★☆</dd>
+        <dt>タグ</dt><dd class="row"><span class="tag">永久保存版 ×</span><span class="tag">ガツンと来た ×</span><button class="btn">+ 追加</button></dd>
+        <dt>進み具合</dt><dd class="row"><input class="field" style="width:72px" value="120" aria-label="今のページ">/ 300 <span class="bar"><i></i></span>40%</dd>
+        <dt>購入金額</dt><dd>1,650円</dd>
+        <dt>購入日</dt><dd>2026-11-20</dd>
+        <dt>読み始め</dt><dd>2026-12-01</dd>
+        <dt>読了</dt><dd class="sub">まだ</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="sheet">
+    <h2>感想</h2>
+    <textarea class="field" placeholder="読んで思ったこと" aria-label="感想"></textarea>
+    <button class="btn fill">保存</button>
+  </div>
+  <div class="sheet">
+    <h2>読書メモ(3件)</h2>
+    <div class="row" style="margin-bottom:10px"><input class="field" style="width:80px" placeholder="ページ" aria-label="ページ"><input class="field" style="flex:1" placeholder="メモ" aria-label="メモ"><button class="btn fill">追加</button></div>
+    <div class="memo"><b>p.12</b><span>最初の観測の場面が好き。</span><a href="#detail" class="sub">編集</a></div>
+    <div class="memo"><b>p.45</b><span>「待つことも記録のうち」</span><a href="#detail" class="sub">編集</a></div>
+    <div class="memo"><b>p.45</b><span>あとでもう一度読みたい。</span><a href="#detail" class="sub">編集</a></div>
+  </div>
+</section>
+
+<section class="screen" id="s-stats">
+  <h1>まとめ</h1>
+  <div class="nums">
+    <div class="sheet"><span class="sub">積読</span><span class="big">5冊</span></div>
+    <div class="sheet"><span class="sub">積読の金額</span><span class="big">7,920円</span></div>
+    <div class="sheet"><span class="sub">書籍代の合計</span><span class="big">12,870円</span><span class="sub">金額なし 1冊</span></div>
+  </div>
+  <div class="sheet">
+    <h2>月ごとの書籍代</h2>
+    <div class="chart">
+      <div><i style="height:30px"></i>9月</div><div><i style="height:62px"></i>10月</div><div><i style="height:48px"></i>11月</div><div><i style="height:104px"></i>12月</div>
+    </div>
+    <table><tr><th>月</th><th>冊数</th><th>金額</th></tr><tr><td>2026年12月</td><td>3冊</td><td>5,610円</td></tr><tr><td>2026年11月</td><td>2冊</td><td>2,640円</td></tr></table>
+  </div>
+  <div class="sheet">
+    <h2>月ごとの読了冊数</h2>
+    <div class="chart" style="height:100px">
+      <div><i style="height:20px"></i>9月</div><div><i style="height:40px"></i>10月</div><div><i style="height:20px"></i>11月</div><div><i style="height:60px"></i>12月</div>
+    </div>
+  </div>
+  <div class="sheet">
+    <h2>長く積んでいる本</h2>
+    <div class="memo"><span><a href="#detail">苔を数える</a></span><span class="days" style="text-align:right">積んで 210日</span></div>
+    <div class="memo"><span><a href="#detail">森の時刻表</a></span><span class="days" style="text-align:right">積んで 96日</span></div>
+  </div>
+</section>
+
+</main>
+</div>
+<script>
+const show = () => {
+  const id = ["shelf", "add", "detail", "stats"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "shelf";
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === "s-" + id));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.hash === "#" + id));
+  scrollTo(0, 0);
+};
+addEventListener("hashchange", show); show();
+
+const setPhone = on => {
+  document.body.classList.toggle("phone", on);
+  document.getElementById("sp").setAttribute("aria-pressed", on);
+  document.getElementById("pc").setAttribute("aria-pressed", !on);
+};
+document.getElementById("sp").onclick = () => setPhone(true);
+document.getElementById("pc").onclick = () => setPhone(false);
+const params = new URLSearchParams(location.search);
+if (params.has("phone")) setPhone(true);
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  b.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  if (b.dataset.p) document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== b.dataset.p);
+});
+</script>
+</body>
+</html>
