@@ -1,10 +1,10 @@
-import { ApiStatus } from "@/components/ApiStatus";
+import { Bookshelf } from "@/components/Bookshelf";
 
 export default function Home() {
   return (
     <main>
-      <h1>よみどき</h1>
-      <ApiStatus />
+      <h1>本棚</h1>
+      <Bookshelf />
     </main>
   );
 }

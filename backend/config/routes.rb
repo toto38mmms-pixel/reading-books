@@ -7,5 +7,6 @@ Rails.application.routes.draw do
 
   namespace :api do
     get "health", to: "health#show"
+    resources :books, only: %i[index create]
   end
 end
