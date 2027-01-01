@@ -1,0 +1,18 @@
+# 画面に返す入力エラーの文
+ja:
+  errors:
+    messages:
+      blank: を入力してください
+      too_long: は%{count}文字以内で入力してください
+      not_a_number: は数字で入力してください
+      not_an_integer: は整数で入力してください
+      greater_than: は%{count}より大きい値にしてください
+      greater_than_or_equal_to: は%{count}以上にしてください
+      less_than_or_equal_to: は%{count}以下にしてください
+      inclusion: は一覧から選んでください
+      invalid: が正しくありません
+      taken: の本はすでに登録されています
+  activerecord:
+    errors:
+      messages:
+        record_invalid: "入力エラー: %{errors}"

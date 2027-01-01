@@ -48,7 +48,7 @@ erDiagram
 | authors | varchar(255) | | 著者(複数はカンマ区切り) |
 | publisher | varchar(255) | | 出版社 |
 | published_on | varchar(20) | | 出版日。取得元により「年」「年月」だけの場合があるため文字列 |
-| isbn13 | char(13) | | ISBN。一意(空は複数可) |
+| isbn13 | varchar(13) | | ISBN。一意(空は複数可) |
 | page_count | int | | ページ数(1以上) |
 | cover_url | varchar(1000) | | 検索で取得した表紙画像のURL |
 | status | varchar(20) | ○ | `tsundoku` / `reading` / `finished`。初期値 `tsundoku` |

@@ -5,6 +5,9 @@
   --ink: #24382e;
   --accent: #2f5d48;
   --point: #dcac12;
+  --sub: #566660;
+  --line: #dedcd2;
+  --error: #a3321f;
 }
 
 * {
@@ -20,10 +23,261 @@ body {
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 20px 20px;
   font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  line-height: 1.7;
 }
 
 main {
   max-width: 960px;
   margin: 0 auto;
   padding: 24px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 24px 12px 40px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ノートの背表紙の布目 */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 18px;
+  background-color: #dcdcd6;
+  background-image: linear-gradient(#b9bab4 1px, transparent 1px),
+    linear-gradient(90deg, #b9bab4 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.logo {
+  margin-right: auto;
+  color: inherit;
+  text-decoration: none;
+  font-family: "Hiragino Mincho ProN", serif;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+}
+
+.header nav a {
+  color: var(--sub);
+  text-decoration: none;
+}
+
+.btn {
+  display: inline-block;
+  min-height: 40px;
+  padding: 7px 16px;
+  color: var(--accent);
+  background: var(--paper);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.fill {
+  color: #fff;
+  background: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.sheet {
+  padding: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.sub {
+  color: var(--sub);
+  font-size: 13px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  min-height: 40px;
+  padding: 8px 14px;
+  color: var(--sub);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.tabs button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--point);
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 3;
+  padding: 10px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-family: "Hiragino Mincho ProN", serif;
+  font-size: 14px;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(40, 50, 55, 0.22);
+}
+
+/* 長いタイトルは、途中で「…」にする */
+.cover span:not(.badge) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+
+.cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.c1 { background: #c9d2d6; }
+.c2 { background: #ddd5c4; }
+.c3 { background: #bcc7b8; }
+.c4 { background: #d8c6c2; }
+.c5 { background: #56656e; color: #fff; }
+
+.badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 0 6px;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 3px;
+  font-family: sans-serif;
+  font-size: 11px;
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.form-row label {
+  padding-top: 7px;
+  color: var(--sub);
+  font-size: 13px;
+}
+
+.field {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.field[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.error {
+  margin: 4px 0 0;
+  color: var(--error);
+  font-size: 13px;
+}
+
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 700px) {
+  .header {
+    gap: 8px;
+    padding: 10px 14px 10px 30px;
+  }
+
+  main {
+    padding: 14px;
+  }
+
+  .sheet {
+    padding: 14px;
+  }
+
+  .tabs button {
+    padding: 8px 10px;
+  }
+
+  .shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 10px;
+  }
+
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  /* 16px 未満だと、iPhone の Safari が入力時に画面を拡大する */
+  .field {
+    font-size: 16px;
+  }
 }
